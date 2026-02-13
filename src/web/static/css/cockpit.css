@@ -1,0 +1,314 @@
+/* ATC Transcriber - Dark Cockpit Theme */
+/* Designed for: high contrast, large text, glare-free, mobile-first */
+
+:root {
+    --bg: #0a0a14;
+    --bg-card: #12121e;
+    --bg-hover: #1a1a2e;
+    --text: #e0e0e0;
+    --text-dim: #6a6a7a;
+    --cyan: #00b4d8;
+    --green: #4ade80;
+    --amber: #ffd60a;
+    --red: #ef4444;
+    --orange: #fb923c;
+    --border: #2a2a3e;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+    font-size: 16px;
+    height: 100%;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- Header / Nav --- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    gap: 16px;
+}
+
+.logo {
+    color: var(--cyan);
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: none;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    gap: 12px;
+}
+
+.nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.nav-links a.active, .nav-links a:hover {
+    color: var(--text);
+    background: var(--bg-hover);
+}
+
+#status-bar {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--text-dim);
+}
+
+.rec-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--red);
+    animation: pulse 1.5s infinite;
+    display: none;
+}
+
+.rec-dot.active { display: inline-block; }
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* --- Main Content --- */
+main {
+    padding: 12px 16px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* --- Live Transcript --- */
+#transcript-container {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 80px);
+}
+
+#transcript-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-dim);
+    font-size: 18px;
+}
+
+#empty-state .dim { font-size: 14px; margin-top: 8px; }
+
+.transcript-entry {
+    background: var(--bg-card);
+    border-radius: 8px;
+    padding: 12px 16px;
+    border-left: 4px solid var(--text-dim);
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.transcript-entry:hover { background: var(--bg-hover); }
+
+.transcript-entry.speaker-tower { border-left-color: var(--cyan); }
+.transcript-entry.speaker-pilot { border-left-color: var(--green); }
+.transcript-entry.speaker-unknown { border-left-color: var(--text-dim); }
+
+.transcript-entry.highlight {
+    background: var(--bg-hover);
+    outline: 1px solid var(--cyan);
+}
+
+.entry-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 12px;
+}
+
+.entry-time, .entry-offset {
+    color: var(--text-dim);
+    min-width: 60px;
+}
+
+.speaker-badge {
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: bold;
+    background: var(--bg-hover);
+    color: var(--text-dim);
+}
+
+.speaker-tower .speaker-badge { color: var(--cyan); }
+.speaker-pilot .speaker-badge { color: var(--green); }
+
+.confidence-badge {
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+}
+
+.conf-high { color: var(--green); }
+.conf-mid { color: var(--orange); }
+.conf-low { color: var(--red); }
+
+.entry-latency {
+    margin-left: auto;
+    color: var(--text-dim);
+    font-size: 11px;
+}
+
+.entry-text {
+    font-size: 20px;
+    line-height: 1.4;
+    color: var(--text);
+}
+
+.callsign-highlight {
+    color: var(--amber);
+    font-weight: bold;
+}
+
+/* --- Review Page --- */
+.review-container { padding: 8px 0; }
+.review-container h1 { font-size: 22px; margin-bottom: 16px; }
+
+.date-header {
+    font-size: 14px;
+    color: var(--text-dim);
+    margin: 20px 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border);
+}
+
+.session-card {
+    display: flex;
+    align-items: center;
+    background: var(--bg-card);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.session-card:hover { background: var(--bg-hover); }
+
+.session-time {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--cyan);
+    min-width: 100px;
+}
+
+.session-info {
+    display: flex;
+    gap: 16px;
+    color: var(--text-dim);
+    font-size: 14px;
+}
+
+.session-arrow {
+    margin-left: auto;
+    font-size: 20px;
+    color: var(--text-dim);
+}
+
+/* --- Session Playback --- */
+.session-playback { padding: 8px 0; }
+
+.session-header { margin-bottom: 16px; }
+.session-header h1 { font-size: 20px; }
+
+.back-link {
+    color: var(--cyan);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.dim { color: var(--text-dim); font-size: 13px; margin-top: 4px; }
+
+.audio-player {
+    position: sticky;
+    top: 50px;
+    background: var(--bg);
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+    z-index: 50;
+}
+
+.audio-player audio {
+    width: 100%;
+    height: 36px;
+    border-radius: 4px;
+}
+
+.speed-controls {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.speed-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    padding: 4px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.speed-btn.active {
+    background: var(--cyan);
+    color: var(--bg);
+    border-color: var(--cyan);
+}
+
+#session-transcript {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-dim);
+    font-size: 18px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .entry-text { font-size: 18px; }
+    nav { padding: 8px 12px; }
+    main { padding: 8px 12px; }
+}

@@ -1,0 +1,53 @@
+# ATC Radio Transcription System Configuration
+# Jetson Orin Nano Super - Offline Real-Time ATC Transcriber
+
+audio:
+  device_index: null            # null = auto-detect USB audio device
+  device_name_pattern: "USB"    # Match device name containing this string
+  sample_rate: 16000
+  channels: 1
+  chunk_duration_ms: 30         # 30ms for Silero VAD compatibility
+
+vad:
+  threshold: 0.35               # VAD confidence threshold (0.0-1.0)
+  min_silence_duration_ms: 300  # Silence needed to end an utterance
+  speech_pad_ms: 400            # Audio padding around detected speech
+  min_speech_duration_ms: 250   # Ignore utterances shorter than this
+  max_utterance_duration_s: 30  # Force-split utterances longer than this
+
+transcription:
+  model_name: "jacktol/whisper-medium.en-fine-tuned-for-ATC-faster-whisper"
+  device: "cuda"
+  compute_type: "float16"       # float16, int8_float16, int8
+  beam_size: 5
+  language: "en"
+  initial_prompt_mode: "aviation"  # "aviation", "custom", "none"
+  custom_prompt: ""
+
+enhancer:
+  enabled: true
+  bandpass_low_hz: 300          # VHF AM radio low cutoff
+  bandpass_high_hz: 3400        # VHF AM radio high cutoff
+  agc_target_rms: 0.15
+  noise_gate_percentile: 30
+
+recording:
+  enabled: true
+  base_dir: "/home/naga/atc-transcriber/recordings"
+  format: "wav"
+  auto_start: true
+  auto_stop_silence_s: 300      # End session after 5 minutes of silence
+  max_file_size_mb: 500
+
+web:
+  host: "0.0.0.0"
+  port: 8080
+  debug: false
+  max_transcript_history: 200
+
+hotspot:
+  enabled: false                # Set true to auto-create WiFi AP
+  ssid: "ATC-Transcriber"
+  password: "flyright1"
+  ip_address: "10.42.0.1"
+  channel: 6

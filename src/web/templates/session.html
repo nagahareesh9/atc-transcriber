@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}ATC Transcriber - Session Playback{% endblock %}
+
+{% block content %}
+<div class="session-playback">
+    <div class="session-header">
+        <a href="/review" class="back-link">&larr; Back to Recordings</a>
+        <h1>Session {{ metadata.get('start_time', '')[:19] }}</h1>
+        <p class="dim">
+            Duration: {{ (metadata.get('duration_s', 0) / 60) | round(1) }} min |
+            {{ metadata.get('total_transcripts', 0) }} transcripts
+        </p>
+    </div>
+
+    <div class="audio-player">
+        <audio id="player" controls preload="metadata">
+            <source src="/api/audio/{{ metadata.get('audio_file', '') }}" type="audio/wav">
+        </audio>
+        <div class="speed-controls">
+            <button onclick="setSpeed(1)" class="speed-btn active" data-speed="1">1x</button>
+            <button onclick="setSpeed(1.5)" class="speed-btn" data-speed="1.5">1.5x</button>
+            <button onclick="setSpeed(2)" class="speed-btn" data-speed="2">2x</button>
+        </div>
+    </div>
+
+    <div id="session-transcript">
+        {% for entry in transcripts %}
+        <div class="transcript-entry speaker-{{ entry.get('speaker', 'UNKNOWN') | lower }}"
+             data-offset="{{ entry.get('audio_offset_s', 0) }}"
+             onclick="seekTo({{ entry.get('audio_offset_s', 0) }})">
+            <div class="entry-meta">
+                <span class="entry-offset">{{ '%02d:%02d:%02d' | format(
+                    (entry.get('audio_offset_s', 0) // 3600) | int,
+                    ((entry.get('audio_offset_s', 0) % 3600) // 60) | int,
+                    (entry.get('audio_offset_s', 0) % 60) | int
+                ) }}</span>
+                <span class="speaker-badge">{{ entry.get('speaker', '?') }}</span>
+                <span class="confidence-badge conf-{{ 'high' if entry.get('confidence', 0) > 0.85 else ('mid' if entry.get('confidence', 0) > 0.7 else 'low') }}">
+                    {{ (entry.get('confidence', 0) * 100) | round | int }}%
+                </span>
+            </div>
+            <div class="entry-text">{{ entry.get('display_text', entry.get('text', '')) }}</div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/review.js"></script>
+{% endblock %}

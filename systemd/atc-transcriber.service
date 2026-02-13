@@ -1,0 +1,15 @@
+[Unit]
+Description=ATC Radio Transcription System
+After=network.target
+
+[Service]
+Type=simple
+User=naga
+WorkingDirectory=/home/naga/atc-transcriber
+ExecStart=/usr/bin/python3 /home/naga/atc-transcriber/main.py
+Restart=on-failure
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

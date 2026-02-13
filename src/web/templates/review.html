@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}ATC Transcriber - Recordings{% endblock %}
+
+{% block content %}
+<div class="review-container">
+    <h1>Flight Recordings</h1>
+    {% if sessions %}
+        {% set ns = namespace(current_date='') %}
+        {% for session in sessions %}
+            {% set date = session.start_time[:10] %}
+            {% if date != ns.current_date %}
+                {% set ns.current_date = date %}
+                <h2 class="date-header">{{ date }}</h2>
+            {% endif %}
+            <div class="session-card" onclick="window.location='/session/{{ session.session_dir }}'">
+                <div class="session-time">
+                    {{ session.start_time[11:19] }}
+                </div>
+                <div class="session-info">
+                    <span>Duration: {{ (session.duration_s / 60) | round(1) }} min</span>
+                    <span>{{ session.total_transcripts }} transcripts</span>
+                </div>
+                <div class="session-arrow">&rarr;</div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">
+            <p>No recordings yet.</p>
+            <p class="dim">Recordings will appear here after your first flight session.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

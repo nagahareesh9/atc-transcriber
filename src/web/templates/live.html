@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}ATC Transcriber - Live{% endblock %}
+
+{% block head %}
+<script src="/static/js/socket.io.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div id="transcript-container">
+    <div id="transcript-list"></div>
+    <div id="empty-state">
+        <p>Listening for radio transmissions...</p>
+        <p class="dim">Transcriptions will appear here in real-time</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/live.js"></script>
+{% endblock %}

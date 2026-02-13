@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>{% block title %}ATC Transcriber{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/cockpit.css">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">ATC TRANSCRIBER</a>
+            <div class="nav-links">
+                <a href="/" class="{% if request.path == '/' %}active{% endif %}">LIVE</a>
+                <a href="/review" class="{% if '/review' in request.path %}active{% endif %}">RECORDINGS</a>
+            </div>
+            <div id="status-bar">
+                <span id="rec-indicator" class="rec-dot"></span>
+                <span id="status-model"></span>
+                <span id="status-latency"></span>
+            </div>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
